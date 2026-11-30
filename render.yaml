@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: brawlforge-arena
+    runtime: node
+    plan: free
+    buildCommand: node -v
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
