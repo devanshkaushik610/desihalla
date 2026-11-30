@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STARBOUND // Neon Arcade Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud-bar">
+      <div class="hud-group">
+        <div class="stat-box">
+          <span class="stat-label">SCORE</span>
+          <span id="score-val" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">HIGH</span>
+          <span id="high-score-val" class="stat-value accent">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">WAVE</span>
+          <span id="wave-val" class="stat-value">1</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">COMBO</span>
+          <span id="combo-val" class="stat-value combo">x1</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="hull-container" aria-label="Hull Integrity">
+          <span class="stat-label">HULL</span>
+          <div id="lives-bar" class="lives-pips"></div>
+        </div>
+        <div id="powerup-badges" class="powerup-badges"></div>
+        <button id="sound-btn" class="icon-btn" type="button" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+        <button id="pause-btn" class="icon-btn" type="button" title="Pause (P)" aria-label="Pause Game">⏸</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Start Overlay -->
+      <section id="start-overlay" class="overlay active">
+        <div class="card">
+          <p class="eyebrow">ARCADE SECTOR // 09</p>
+          <h1>STARBOUND</h1>
+          <p class="subtitle">Pilot your interceptor through endless alien waves. Chain kills for combo multipliers and defeat sector bosses.</p>
+          <div class="controls-grid">
+            <div><kbd>WASD</kbd> / <kbd>Arrows</kbd><span>Move</span></div>
+            <div><kbd>Space</kbd> / <kbd>Click</kbd><span>Fire</span></div>
+            <div><kbd>F</kbd><span>Auto-Fire</span></div>
+            <div><kbd>P</kbd> / <kbd>Esc</kbd><span>Pause</span></div>
+          </div>
+          <button id="start-btn" class="primary-btn" type="button">LAUNCH MISSION</button>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pause-overlay" class="overlay">
+        <div class="card compact">
+          <p class="eyebrow">SYSTEM STANDBY</p>
+          <h2>PAUSED</h2>
+          <div class="btn-row">
+            <button id="resume-btn" class="primary-btn" type="button">RESUME</button>
+            <button id="restart-pause-btn" class="secondary-btn" type="button">RESTART</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameover-overlay" class="overlay">
+        <div class="card">
+          <p class="eyebrow danger">SIGNAL LOST</p>
+          <h2>MISSION FAILED</h2>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span>FINAL SCORE</span>
+              <strong id="final-score">0</strong>
+            </div>
+            <div class="summary-item">
+              <span>BEST SCORE</span>
+              <strong id="final-high">0</strong>
+            </div>
+            <div class="summary-item">
+              <span>WAVE REACHED</span>
+              <strong id="final-wave">1</strong>
+            </div>
+            <div class="summary-item">
+              <span>ENEMIES CLEARED</span>
+              <strong id="final-kills">0</strong>
+            </div>
+          </div>
+          <p id="new-record-badge" class="new-record hidden">★ NEW HIGH SCORE ★</p>
+          <button id="restart-btn" class="primary-btn" type="button">PLAY AGAIN</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-bar">
+      <span>Tip: Drag or move pointer on canvas for touch/mouse steering • Press <kbd>F</kbd> to toggle Auto-Fire</span>
+      <span id="autofire-indicator" class="autofire-pill">AUTO-FIRE: OFF</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
